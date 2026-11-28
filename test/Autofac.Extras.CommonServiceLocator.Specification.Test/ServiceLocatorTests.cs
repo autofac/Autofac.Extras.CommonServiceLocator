@@ -7,10 +7,10 @@ using CommonServiceLocator;
 
 namespace Autofac.Extras.CommonServiceLocator.Specification.Test;
 
-public sealed class AutofacServiceLocatorTests
+public sealed class ServiceLocatorTests
 {
     [Fact]
-    public void GetAllInstances_GenericOverload()
+    public void GetAllInstancesGenericOverloadMatchesNonGeneric()
     {
         var locator = CreateLocator();
 
@@ -20,7 +20,7 @@ public sealed class AutofacServiceLocatorTests
     }
 
     [Fact]
-    public void GetAllInstances_NotRegistered()
+    public void GetAllInstancesUnregisteredServiceReturnsEmpty()
     {
         var locator = CreateLocator();
 
@@ -30,7 +30,7 @@ public sealed class AutofacServiceLocatorTests
     }
 
     [Fact]
-    public void GetAllInstances_Success()
+    public void GetAllInstancesReturnsEveryRegistration()
     {
         var locator = CreateLocator();
 
@@ -39,7 +39,7 @@ public sealed class AutofacServiceLocatorTests
     }
 
     [Fact]
-    public void GetInstance_NotRegistered()
+    public void GetInstanceUnregisteredServiceThrowsActivationException()
     {
         var locator = CreateLocator();
 
@@ -47,7 +47,7 @@ public sealed class AutofacServiceLocatorTests
     }
 
     [Fact]
-    public void GetInstance_GenericOverload()
+    public void GetInstanceGenericOverloadMatchesNonGeneric()
     {
         var locator = CreateLocator();
 
@@ -57,7 +57,7 @@ public sealed class AutofacServiceLocatorTests
     }
 
     [Fact]
-    public void GetInstance_GenericOverloadWithName()
+    public void GetInstanceGenericOverloadWithNameMatchesNonGeneric()
     {
         var locator = CreateLocator();
 
@@ -67,7 +67,7 @@ public sealed class AutofacServiceLocatorTests
     }
 
     [Fact]
-    public void GetInstance_EmptyName()
+    public void GetInstanceEmptyNameThrowsActivationException()
     {
         var locator = CreateLocator();
 
@@ -75,7 +75,7 @@ public sealed class AutofacServiceLocatorTests
     }
 
     [Fact]
-    public void GetInstance_NamedInstance()
+    public void GetInstanceWithNameReturnsNamedRegistration()
     {
         var locator = CreateLocator();
 
@@ -84,7 +84,7 @@ public sealed class AutofacServiceLocatorTests
     }
 
     [Fact]
-    public void GetInstance_NullName()
+    public void GetInstanceNullNameReturnsDefaultRegistration()
     {
         var locator = CreateLocator();
 
@@ -94,7 +94,7 @@ public sealed class AutofacServiceLocatorTests
     }
 
     [Fact]
-    public void GetInstance_TypedInstance()
+    public void GetInstanceWithoutNameReturnsInstance()
     {
         var locator = CreateLocator();
 
@@ -103,7 +103,7 @@ public sealed class AutofacServiceLocatorTests
     }
 
     [Fact]
-    public void GetInstance_UnknownName()
+    public void GetInstanceUnknownNameThrowsActivationException()
     {
         var locator = CreateLocator();
 
