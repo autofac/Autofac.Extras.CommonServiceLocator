@@ -20,6 +20,15 @@ public sealed class ServiceLocatorTests
     }
 
     [Fact]
+    public void GetAllInstancesReturnsEveryRegistration()
+    {
+        var locator = CreateLocator();
+
+        var instances = locator.GetAllInstances<ILogger>();
+        Assert.Equal(2, instances.Count());
+    }
+
+    [Fact]
     public void GetAllInstancesUnregisteredServiceReturnsEmpty()
     {
         var locator = CreateLocator();
@@ -30,20 +39,11 @@ public sealed class ServiceLocatorTests
     }
 
     [Fact]
-    public void GetAllInstancesReturnsEveryRegistration()
+    public void GetInstanceEmptyNameThrowsActivationException()
     {
         var locator = CreateLocator();
 
-        var instances = locator.GetAllInstances<ILogger>();
-        Assert.Equal(2, instances.Count());
-    }
-
-    [Fact]
-    public void GetInstanceUnregisteredServiceThrowsActivationException()
-    {
-        var locator = CreateLocator();
-
-        Assert.Throws<ActivationException>(() => locator.GetInstance<IDictionary>());
+        Assert.Throws<ActivationException>(() => locator.GetInstance<ILogger>(""));
     }
 
     [Fact]
@@ -67,11 +67,29 @@ public sealed class ServiceLocatorTests
     }
 
     [Fact]
-    public void GetInstanceEmptyNameThrowsActivationException()
+    public void GetInstanceNullNameReturnsDefaultRegistration()
     {
         var locator = CreateLocator();
 
-        Assert.Throws<ActivationException>(() => locator.GetInstance<ILogger>(""));
+        Assert.Equal(
+            locator.GetInstance<ILogger>().GetType(),
+            locator.GetInstance<ILogger>(null).GetType());
+    }
+
+    [Fact]
+    public void GetInstanceUnknownNameThrowsActivationException()
+    {
+        var locator = CreateLocator();
+
+        Assert.Throws<ActivationException>(() => locator.GetInstance<ILogger>("test"));
+    }
+
+    [Fact]
+    public void GetInstanceUnregisteredServiceThrowsActivationException()
+    {
+        var locator = CreateLocator();
+
+        Assert.Throws<ActivationException>(() => locator.GetInstance<IDictionary>());
     }
 
     [Fact]
@@ -84,30 +102,12 @@ public sealed class ServiceLocatorTests
     }
 
     [Fact]
-    public void GetInstanceNullNameReturnsDefaultRegistration()
-    {
-        var locator = CreateLocator();
-
-        Assert.Equal(
-            locator.GetInstance<ILogger>().GetType(),
-            locator.GetInstance<ILogger>(null).GetType());
-    }
-
-    [Fact]
     public void GetInstanceWithoutNameReturnsInstance()
     {
         var locator = CreateLocator();
 
         var instance = locator.GetInstance<ILogger>();
         Assert.NotNull(instance);
-    }
-
-    [Fact]
-    public void GetInstanceUnknownNameThrowsActivationException()
-    {
-        var locator = CreateLocator();
-
-        Assert.Throws<ActivationException>(() => locator.GetInstance<ILogger>("test"));
     }
 
     private static AutofacServiceLocator CreateLocator()
