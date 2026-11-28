@@ -3,7 +3,7 @@
 
 using System.Diagnostics.CodeAnalysis;
 
-namespace Autofac.Extras.CommonServiceLocator.Test.Components;
+namespace Autofac.Extras.CommonServiceLocator.Specification.Test.Components;
 
 public class AdvancedLogger : ILogger
 {

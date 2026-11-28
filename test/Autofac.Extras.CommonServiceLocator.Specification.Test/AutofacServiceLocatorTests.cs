@@ -2,10 +2,10 @@
 // Licensed under the MIT License. See LICENSE in the project root for license information.
 
 using System.Collections;
-using Autofac.Extras.CommonServiceLocator.Test.Components;
+using Autofac.Extras.CommonServiceLocator.Specification.Test.Components;
 using CommonServiceLocator;
 
-namespace Autofac.Extras.CommonServiceLocator.Test;
+namespace Autofac.Extras.CommonServiceLocator.Specification.Test;
 
 public sealed class AutofacServiceLocatorTests
 {

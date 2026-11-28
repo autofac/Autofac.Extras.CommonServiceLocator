@@ -7,6 +7,8 @@ Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Autofac.Extras.CommonServic
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Autofac.Extras.CommonServiceLocator.Test", "test\Autofac.Extras.CommonServiceLocator.Test\Autofac.Extras.CommonServiceLocator.Test.csproj", "{304C6D1B-7264-408E-BE9B-4F6E6462CF08}"
 EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Autofac.Extras.CommonServiceLocator.Specification.Test", "test\Autofac.Extras.CommonServiceLocator.Specification.Test\Autofac.Extras.CommonServiceLocator.Specification.Test.csproj", "{E840704A-0C43-5567-984D-65CF985D55A8}"
+EndProject
 Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Solution Items", "Solution Items", "{9A5D1456-F759-48AB-B365-A7BC33619739}"
 	ProjectSection(SolutionItems) = preProject
 		appveyor.yml = appveyor.yml
@@ -42,6 +44,10 @@ Global
 		{304C6D1B-7264-408E-BE9B-4F6E6462CF08}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{304C6D1B-7264-408E-BE9B-4F6E6462CF08}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{304C6D1B-7264-408E-BE9B-4F6E6462CF08}.Release|Any CPU.Build.0 = Release|Any CPU
+		{E840704A-0C43-5567-984D-65CF985D55A8}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{E840704A-0C43-5567-984D-65CF985D55A8}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{E840704A-0C43-5567-984D-65CF985D55A8}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{E840704A-0C43-5567-984D-65CF985D55A8}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE
@@ -52,5 +58,6 @@ Global
 	GlobalSection(NestedProjects) = preSolution
 		{7A6DB23D-117E-4742-A9FA-8A6956DF6829} = {C495880E-5918-499B-8395-52286E81032E}
 		{304C6D1B-7264-408E-BE9B-4F6E6462CF08} = {8D91D8BA-DBE1-43B5-9CBF-2D26B4DCEC69}
+		{E840704A-0C43-5567-984D-65CF985D55A8} = {8D91D8BA-DBE1-43B5-9CBF-2D26B4DCEC69}
 	EndGlobalSection
 EndGlobal
