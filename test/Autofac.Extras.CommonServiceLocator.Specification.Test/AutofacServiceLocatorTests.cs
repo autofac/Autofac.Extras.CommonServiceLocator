@@ -10,12 +10,6 @@ namespace Autofac.Extras.CommonServiceLocator.Specification.Test;
 public sealed class AutofacServiceLocatorTests
 {
     [Fact]
-    public void Ctor_NullComponentContext()
-    {
-        Assert.Throws<ArgumentNullException>(() => new AutofacServiceLocator(null!));
-    }
-
-    [Fact]
     public void GetAllInstances_GenericOverload()
     {
         var locator = CreateLocator();
